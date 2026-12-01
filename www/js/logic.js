@@ -189,11 +189,12 @@
 
   /* ---------- Data JAKIM ---------- */
   // "08-Nov-2026" -> "2026-11-08"
-  var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+  var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12, Mac: 3, Mei: 5, Ogo: 8, Okt: 10, Dis: 12 }; // JAKIM kadang guna ejaan Melayu (Dis, Mac, Mei, Ogo, Okt)
   function parseJakimDate(s) {
     var m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(s || '');
-    if (!m || !MON[m[2]]) return null;
-    return m[3] + '-' + pad2(MON[m[2]]) + '-' + pad2(+m[1]);
+    var mon = MON[m && (m[2][0].toUpperCase() + m[2].slice(1).toLowerCase())];
+    if (!m || !mon) return null;
+    return m[3] + '-' + pad2(mon) + '-' + pad2(+m[1]);
   }
   // Tukar respons API kepada {ymd: {fajr,...,hijri}}
   function normalizeJakim(json) {

@@ -72,6 +72,9 @@ ok('findNext lintas hari', () => {
 
 ok('parse JAKIM', () => {
   assert.strictEqual(L.parseJakimDate('08-Nov-2026'), '2026-11-08');
+  assert.strictEqual(L.parseJakimDate('01-Dis-2026'), '2026-12-01');
+  assert.strictEqual(L.parseJakimDate('15-Mei-2026'), '2026-05-15');
+  assert.strictEqual(L.parseJakimDate('15-DEC-2026'), '2026-12-15');
   const o = L.normalizeJakim({ prayerTime: [{ hijri: '1448-05-28', date: '08-Nov-2026', fajr: '05:55:00', syuruk: '07:04:00', dhuha: '07:29:00', dhuhr: '13:05:00', asr: '16:25:00', maghrib: '19:01:00', isha: '20:12:00' }] });
   assert.ok(L.validDay(o['2026-11-08']));
 });
